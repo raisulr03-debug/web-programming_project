@@ -1,2 +1,3 @@
 export const SUPABASE_URL = 'https://cjzuehllijzwjfftbigy.supabase.co';
-export const SUPABASE_ANON_KEY = 'sb_publishable_9qwHbC0DjpUAwQ4jDRHYXw_AHLYTvA4';
+export const SUPABASE_ANON_KEY =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqenVlaGxsaWp6d2pmZnRiaWd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NjcxMTksImV4cCI6MjExMTU0MzExOX0.B_pquGn7_IeeJst-0DEU5l713uz5mVNL94tuhp_fM4Q';

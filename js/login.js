@@ -67,7 +67,12 @@ form.addEventListener('submit', async (event) => {
       window.location.href = 'index.html';
     }
   } catch (err) {
-    showMessage(messageEl, err.message || 'Authentication failed.');
+    const raw = err?.message || 'Authentication failed.';
+    const friendly =
+      /rate limit/i.test(raw)
+        ? 'Supabase email rate limit hit (free plan: ~2 auth emails/hour). In the Supabase dashboard go to Authentication → Providers → Email and turn OFF “Confirm email”. Ledgerly already sends welcome + verification via PHP SMTP.'
+        : raw;
+    showMessage(messageEl, friendly);
   } finally {
     submitBtn.disabled = false;
   }

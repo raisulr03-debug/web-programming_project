@@ -4,38 +4,86 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ledgerly — Dashboard</title>
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=4" />
   </head>
   <body data-page="dashboard">
     <div class="container">
       <header class="app-header" data-app-header></header>
 
       <main class="stack">
-        <div>
-          <h1 class="page-title">This month</h1>
-          <p class="page-lead">Your spending at a glance for the selected month.</p>
+        <div class="page-hero">
+          <div>
+            <h1 class="page-title">This month</h1>
+            <p class="page-lead">Expenses, earnings, and savings in Bangladeshi Taka (BDT).</p>
+          </div>
+          <span class="currency-chip">৳ BDT</span>
         </div>
 
         <p class="message" id="page-message" hidden></p>
 
-        <label style="max-width: 220px">
+        <label class="month-control">
           Month
           <input type="month" id="month-filter" />
         </label>
 
-        <section class="panel stat">
-          <p class="stat-label">Total spent</p>
-          <p class="stat-value" id="month-total">$0.00</p>
+        <div class="stat-grid">
+          <section class="panel stat">
+            <p class="stat-label">Spent</p>
+            <p class="stat-value" id="month-total">৳0</p>
+            <p class="stat-sub" id="month-count">0 expenses</p>
+          </section>
+
+          <section class="panel stat stat-income">
+            <p class="stat-label">Earned</p>
+            <p class="stat-value" id="income-total">৳0</p>
+            <p class="stat-sub" id="income-count">0 earnings</p>
+          </section>
+
+          <section class="panel stat stat-net">
+            <p class="stat-label">Net this month</p>
+            <p class="stat-value" id="net-total">৳0</p>
+            <p class="stat-sub">Earned − spent</p>
+          </section>
+
+          <section class="panel stat stat-savings">
+            <p class="stat-label">Savings balance</p>
+            <p class="stat-value" id="savings-total">৳0</p>
+            <p class="stat-sub" id="savings-goal-sub">No goal set</p>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="savings-progress">
+            <div class="savings-progress-meta">
+              <span id="dash-goal-label">Savings goal</span>
+              <strong id="dash-goal-text">৳0 / ৳0</strong>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill" id="dash-goal-fill" style="width: 0%"></div>
+            </div>
+            <p class="empty" id="dash-goal-pct">0% of goal</p>
+          </div>
         </section>
 
-        <div class="grid-2">
+        <div class="grid-dashboard">
+          <section class="panel">
+            <h2 class="panel-title">Expense pie chart</h2>
+            <div class="chart-wrap">
+              <canvas id="expense-pie" aria-label="Expenses by category pie chart"></canvas>
+              <p class="chart-empty" id="pie-empty">No expenses yet for this month.</p>
+            </div>
+            <ul class="legend-list" id="pie-legend"></ul>
+          </section>
+
           <section class="panel">
             <h2 class="panel-title">By category</h2>
             <div class="bar-list" id="category-totals">
               <p class="empty">No expenses yet for this month.</p>
             </div>
           </section>
+        </div>
 
+        <div class="grid-dashboard">
           <section class="panel">
             <h2 class="panel-title">Recent expenses</h2>
             <div class="table-wrap">
@@ -44,7 +92,7 @@
                   <tr>
                     <th>Date</th>
                     <th>Category</th>
-                    <th class="money">Amount</th>
+                    <th class="money">Amount (BDT)</th>
                   </tr>
                 </thead>
                 <tbody id="recent-expenses">
@@ -55,9 +103,29 @@
               </table>
             </div>
           </section>
+
+          <section class="panel">
+            <h2 class="panel-title">Recent earnings</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Source</th>
+                    <th class="money">Amount (BDT)</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-earnings">
+                  <tr>
+                    <td colspan="3"><p class="empty">Nothing yet.</p></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </div>
       </main>
     </div>
-    <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="js/dashboard.js?v=3"></script>
   </body>
 </html>

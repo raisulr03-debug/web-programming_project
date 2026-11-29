@@ -56,12 +56,26 @@ export async function ensureDefaultCategories(userId) {
 
 export function formatMoney(amount) {
   const value = Number(amount) || 0;
-  return new Intl.NumberFormat(undefined, {
+  return new Intl.NumberFormat('en-BD', {
     style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 2,
+    currency: 'BDT',
+    currencyDisplay: 'narrowSymbol',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
   }).format(value);
 }
+
+export const CHART_COLORS = [
+  '#0f6b5c',
+  '#123047',
+  '#157a74',
+  '#b45309',
+  '#3d5a80',
+  '#8a4b12',
+  '#475569',
+  '#0e7490',
+];
+
 
 export function monthBounds(yearMonth) {
   const [year, month] = yearMonth.split('-').map(Number);
@@ -88,6 +102,7 @@ export function mountHeader(userEmail) {
     <nav class="nav">
       <a href="index.html" data-nav="dashboard">Dashboard</a>
       <a href="expenses.html" data-nav="expenses">Expenses</a>
+      <a href="earnings.html" data-nav="earnings">Earnings</a>
     </nav>
     <div class="header-user">
       <span class="user-email">${escapeHtml(userEmail || '')}</span>
