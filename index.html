@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledgerly — Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="container">
+      <header class="app-header" data-app-header></header>
+
+      <main class="stack">
+        <div>
+          <h1 class="page-title">This month</h1>
+          <p class="page-lead">Your spending at a glance for the selected month.</p>
+        </div>
+
+        <p class="message" id="page-message" hidden></p>
+
+        <label style="max-width: 220px">
+          Month
+          <input type="month" id="month-filter" />
+        </label>
+
+        <section class="panel stat">
+          <p class="stat-label">Total spent</p>
+          <p class="stat-value" id="month-total">$0.00</p>
+        </section>
+
+        <div class="grid-2">
+          <section class="panel">
+            <h2 class="panel-title">By category</h2>
+            <div class="bar-list" id="category-totals">
+              <p class="empty">No expenses yet for this month.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2 class="panel-title">Recent expenses</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th class="money">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-expenses">
+                  <tr>
+                    <td colspan="3"><p class="empty">Nothing yet.</p></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="js/dashboard.js"></script>
+  </body>
+</html>

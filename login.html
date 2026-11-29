@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledgerly — Sign in</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="panel auth-card">
+        <h1 class="auth-brand">Ledgerly</h1>
+        <p class="auth-lead">Track spending by category. Sign in to continue.</p>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="is-active" data-mode="signin">Sign in</button>
+          <button type="button" data-mode="signup">Create account</button>
+        </div>
+
+        <p class="message" id="auth-message" hidden></p>
+
+        <form class="form" id="auth-form">
+          <label>
+            Email
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              minlength="6"
+              required
+            />
+          </label>
+          <button type="submit" class="btn" id="auth-submit">Sign in</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

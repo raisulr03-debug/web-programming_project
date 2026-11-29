@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledgerly — Expenses</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="expenses">
+    <div class="container">
+      <header class="app-header" data-app-header></header>
+
+      <main class="stack">
+        <div>
+          <h1 class="page-title">Expenses</h1>
+          <p class="page-lead">Add, edit, and filter your spending. Manage categories here too.</p>
+        </div>
+
+        <p class="message" id="page-message" hidden></p>
+
+        <div class="grid-2">
+          <section class="panel">
+            <h2 class="panel-title" id="expense-form-title">Add expense</h2>
+            <form class="form" id="expense-form">
+              <input type="hidden" name="id" value="" />
+              <div class="form-row two">
+                <label>
+                  Amount
+                  <input type="number" name="amount" min="0.01" step="0.01" required />
+                </label>
+                <label>
+                  Date
+                  <input type="date" name="spent_on" required />
+                </label>
+              </div>
+              <label>
+                Category
+                <select name="category_id" required></select>
+              </label>
+              <label>
+                Note
+                <textarea name="note" maxlength="200" placeholder="Optional"></textarea>
+              </label>
+              <div class="btn-row">
+                <button type="submit" class="btn" id="expense-submit">Save expense</button>
+                <button type="button" class="btn btn-ghost" id="expense-cancel" hidden>
+                  Cancel edit
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <h2 class="panel-title">Categories</h2>
+            <form class="form" id="category-form">
+              <label>
+                New category
+                <input type="text" name="name" maxlength="40" required placeholder="e.g. Coffee" />
+              </label>
+              <button type="submit" class="btn btn-ghost">Add category</button>
+            </form>
+            <ul class="category-list" id="category-list" style="margin-top: 1rem"></ul>
+          </section>
+        </div>
+
+        <section class="panel">
+          <h2 class="panel-title">All expenses</h2>
+          <div class="filters">
+            <label>
+              Month
+              <input type="month" id="month-filter" />
+            </label>
+            <label>
+              Category
+              <select id="category-filter">
+                <option value="">All categories</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-ghost" id="clear-filters">Clear filters</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Note</th>
+                  <th class="money">Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="expense-rows">
+                <tr>
+                  <td colspan="5"><p class="empty">Loading…</p></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="js/expenses.js"></script>
+  </body>
+</html>
