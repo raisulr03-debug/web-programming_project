@@ -42,14 +42,25 @@ form.addEventListener('submit', async (event) => {
   try {
     if (mode === 'signup') {
       const data = await signUp(email, password);
+      const mailResult = await sendAuthEmails(email);
+
       if (data.session) {
+        if (!mailResult.ok) {
+          sessionStorage.setItem(
+            'ledgerly_mail_warning',
+            mailResult.error || 'Welcome/verification email could not be sent.'
+          );
+        }
         window.location.href = 'index.html';
         return;
       }
+
       showMessage(
         messageEl,
-        'Account created. Check your email to confirm, or turn off email confirmation in Supabase Auth settings for instant access.',
-        'success'
+        mailResult.ok
+          ? 'Account created. Check your inbox for a welcome email and a verification link.'
+          : `Account created, but email failed: ${mailResult.error || 'SMTP not configured'}. You can still sign in if email confirmation is off in Supabase.`,
+        mailResult.ok ? 'success' : 'error'
       );
     } else {
       await signIn(email, password);
@@ -61,3 +72,28 @@ form.addEventListener('submit', async (event) => {
     submitBtn.disabled = false;
   }
 });
+
+async function sendAuthEmails(email) {
+  try {
+    const response = await fetch('php/send-auth-emails.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.ok) {
+      return {
+        ok: false,
+        error: payload.error || `Mail request failed (${response.status})`,
+      };
+    }
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error:
+        err.message ||
+        'Could not reach the PHP mail endpoint. Serve the app with: php -S 127.0.0.1:8080',
+    };
+  }
+}
