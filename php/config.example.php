@@ -5,10 +5,10 @@
  */
 return [
     'app_name' => 'Ledgerly',
-    // Public URL of this project (no trailing slash). Used in verification links.
-    'app_base_url' => 'http://127.0.0.1:8080',
+    // Public site URL used in verification + welcome email links (no trailing slash).
+    'app_base_url' => 'https://your-username.github.io/web-programming_project',
 
-    // Random secret for verification tokens — change this.
+    // Must match js/config.js VERIFY_SECRET.
     'verify_secret' => 'change-me-to-a-long-random-string',
 
     'smtp' => [

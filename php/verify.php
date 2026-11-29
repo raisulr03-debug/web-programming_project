@@ -7,6 +7,20 @@ $app = htmlspecialchars($config['app_name'], ENT_QUOTES, 'UTF-8');
 $email = trim((string) ($_GET['email'] ?? ''));
 $token = trim((string) ($_GET['token'] ?? ''));
 $expires = (int) ($_GET['expires'] ?? 0);
+$publicLogin = rtrim((string) $config['app_base_url'], '/') . '/login.html';
+$publicVerify = rtrim((string) $config['app_base_url'], '/') . '/verify.html';
+
+$query = http_build_query([
+    'email' => $email,
+    'expires' => $expires,
+    'token' => $token,
+]);
+
+// Prefer the static GitHub Pages verifier so email links work for everyone.
+if ($email !== '' && $token !== '' && $expires > 0) {
+    header('Location: ' . $publicVerify . '?' . $query, true, 302);
+    exit;
+}
 
 $ok = false;
 $error = 'This verification link is invalid or incomplete.';
@@ -43,7 +57,9 @@ $message = $ok
         <p class="auth-lead"><?= $title ?></p>
         <p class="message <?= $ok ? 'message-success' : 'message-error' ?>"><?= $message ?></p>
         <p style="margin-top: 1.25rem">
-          <a class="btn" href="../login.html"><?= $ok ? 'Sign in' : 'Back to sign in' ?></a>
+          <a class="btn" href="<?= htmlspecialchars($publicLogin, ENT_QUOTES, 'UTF-8') ?>">
+            <?= $ok ? 'Sign in' : 'Back to sign in' ?>
+          </a>
         </p>
       </section>
     </main>
