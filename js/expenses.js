@@ -29,7 +29,7 @@ async function init() {
   const session = await requireAuth();
   if (!session) return;
 
-  mountHeader(session.user.email);
+  await mountHeader(session.user.email);
   await ensureDefaultCategories(session.user.id);
 
   monthFilter.value = currentYearMonth();

@@ -29,13 +29,15 @@ function create_mailer(): PHPMailer
     $mail = new PHPMailer(true);
     $mail->isSMTP();
     $mail->Host = $smtp['host'];
-    $mail->Port = (int) $smtp['port'];
+    $mail->Port = (int) ($smtp['port'] ?: 587);
     $mail->SMTPAuth = true;
     $mail->Username = $smtp['username'];
-    $mail->Password = $smtp['password'];
-    $mail->SMTPSecure = $smtp['encryption'] === 'ssl'
+    // Gmail app passwords are often pasted with spaces — strip them.
+    $mail->Password = preg_replace('/\s+/', '', (string) $smtp['password']);
+    $mail->SMTPSecure = ($smtp['encryption'] ?? 'tls') === 'ssl'
         ? PHPMailer::ENCRYPTION_SMTPS
         : PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Timeout = 25;
     $mail->CharSet = 'UTF-8';
     $mail->setFrom($smtp['from_email'], $smtp['from_name'] ?: $config['app_name']);
 

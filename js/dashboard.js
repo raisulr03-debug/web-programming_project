@@ -10,6 +10,7 @@ import {
   requireAuth,
   showMessage,
 } from './auth.js';
+import { loadActiveAds, loadActiveFeatures, renderAds, renderFeatures } from './ads.js';
 
 Chart.register(...registerables);
 
@@ -39,7 +40,7 @@ async function loadDashboard() {
   const session = await requireAuth();
   if (!session) return;
 
-  mountHeader(session.user.email);
+  await mountHeader(session.user.email);
   await ensureDefaultCategories(session.user.id);
 
   monthFilter.value = currentYearMonth();
@@ -54,30 +55,41 @@ async function refresh() {
   const yearMonth = monthFilter.value || currentYearMonth();
   const { start, end } = monthBounds(yearMonth);
 
-  const [expensesResult, earningsResult, savingsEntriesResult, savingsGoalResult] =
-    await Promise.all([
-      supabase
-        .from('expenses')
-        .select('id, amount, note, spent_on, categories(name)')
-        .gte('spent_on', start)
-        .lte('spent_on', end)
-        .order('spent_on', { ascending: false })
-        .order('created_at', { ascending: false }),
-      supabase
-        .from('earnings')
-        .select('id, amount, source, note, earned_on')
-        .gte('earned_on', start)
-        .lte('earned_on', end)
-        .order('earned_on', { ascending: false })
-        .order('created_at', { ascending: false }),
-      supabase.from('savings_entries').select('amount, kind'),
-      supabase.from('savings_goals').select('label, goal_amount').maybeSingle(),
-    ]);
+  const [
+    expensesResult,
+    earningsResult,
+    savingsEntriesResult,
+    savingsGoalResult,
+    ads,
+    features,
+  ] = await Promise.all([
+    supabase
+      .from('expenses')
+      .select('id, amount, note, spent_on, categories(name)')
+      .gte('spent_on', start)
+      .lte('spent_on', end)
+      .order('spent_on', { ascending: false })
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('earnings')
+      .select('id, amount, source, note, earned_on')
+      .gte('earned_on', start)
+      .lte('earned_on', end)
+      .order('earned_on', { ascending: false })
+      .order('created_at', { ascending: false }),
+    supabase.from('savings_entries').select('amount, kind'),
+    supabase.from('savings_goals').select('label, goal_amount').maybeSingle(),
+    loadActiveAds('dashboard').catch(() => []),
+    loadActiveFeatures().catch(() => []),
+  ]);
 
   if (expensesResult.error) throw expensesResult.error;
   if (earningsResult.error) throw earningsResult.error;
   if (savingsEntriesResult.error) throw savingsEntriesResult.error;
   if (savingsGoalResult.error) throw savingsGoalResult.error;
+
+  renderAds(document.getElementById('ads-rail'), ads);
+  renderFeatures(document.getElementById('features-rail'), features);
 
   const expenses = expensesResult.data || [];
   const earnings = earningsResult.data || [];

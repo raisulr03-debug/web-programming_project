@@ -17,6 +17,33 @@ export async function requireAuth() {
   return session;
 }
 
+export async function isAdmin() {
+  const session = await getSession();
+  if (!session?.user?.id) return false;
+  const { data, error } = await supabase
+    .from('admins')
+    .select('user_id')
+    .eq('user_id', session.user.id)
+    .maybeSingle();
+  if (error) {
+    // Table missing or RLS — treat as non-admin.
+    console.warn(error.message);
+    return false;
+  }
+  return Boolean(data?.user_id);
+}
+
+export async function requireAdmin() {
+  const session = await requireAuth();
+  if (!session) return null;
+  const admin = await isAdmin();
+  if (!admin) {
+    window.location.href = 'index.html';
+    return null;
+  }
+  return session;
+}
+
 export async function signUp(email, password) {
   const { data, error } = await supabase.auth.signUp({ email, password });
   if (error) throw error;
@@ -91,9 +118,11 @@ export function currentYearMonth() {
   return `${now.getFullYear()}-${month}`;
 }
 
-export function mountHeader(userEmail) {
+export async function mountHeader(userEmail) {
   const header = document.querySelector('[data-app-header]');
   if (!header) return;
+
+  const admin = await isAdmin();
 
   header.innerHTML = `
     <div class="brand">
@@ -103,6 +132,7 @@ export function mountHeader(userEmail) {
       <a href="index.html" data-nav="dashboard">Dashboard</a>
       <a href="expenses.html" data-nav="expenses">Expenses</a>
       <a href="earnings.html" data-nav="earnings">Earnings</a>
+      ${admin ? '<a href="admin.html" data-nav="admin">Admin</a>' : ''}
     </nav>
     <div class="header-user">
       <span class="user-email">${escapeHtml(userEmail || '')}</span>
@@ -123,8 +153,8 @@ export function mountHeader(userEmail) {
   });
 }
 
-function escapeHtml(text) {
-  return String(text)
+export function escapeHtml(text) {
+  return String(text ?? '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')

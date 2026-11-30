@@ -79,6 +79,16 @@ form.addEventListener('submit', async (event) => {
 });
 
 async function sendAuthEmails(email) {
+  // GitHub Pages cannot run PHP — SMTP only works when served by php -S (or another PHP host).
+  const onPages = /github\.io$/i.test(window.location.hostname);
+  if (onPages) {
+    return {
+      ok: false,
+      error:
+        'SMTP needs a PHP server. Run locally with: php -S 127.0.0.1:8080 — then sign up there to send mail.',
+    };
+  }
+
   try {
     const response = await fetch('php/send-auth-emails.php', {
       method: 'POST',

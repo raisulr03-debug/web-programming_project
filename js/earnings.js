@@ -39,7 +39,7 @@ async function init() {
   if (!session) return;
 
   currentUserId = session.user.id;
-  mountHeader(session.user.email);
+  await mountHeader(session.user.email);
 
   const today = new Date().toISOString().slice(0, 10);
   earningForm.earned_on.value = today;

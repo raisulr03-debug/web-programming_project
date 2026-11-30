@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledgerly — Admin</title>
+    <link rel="stylesheet" href="css/styles.css?v=5" />
+  </head>
+  <body data-page="admin">
+    <div class="container">
+      <header class="app-header" data-app-header></header>
+
+      <main class="stack">
+        <div class="page-hero">
+          <div>
+            <h1 class="page-title">Admin</h1>
+            <p class="page-lead">Publish feature updates and ads shown on the dashboard.</p>
+          </div>
+          <span class="currency-chip">Admin</span>
+        </div>
+
+        <p class="message" id="page-message" hidden></p>
+
+        <div class="page-tabs" role="tablist">
+          <button type="button" class="is-active" data-tab="features">Features</button>
+          <button type="button" data-tab="ads">Ads</button>
+        </div>
+
+        <section class="stack" data-panel="features">
+          <div class="grid-2">
+            <section class="panel">
+              <h2 class="panel-title" id="feature-form-title">Add feature</h2>
+              <form class="form" id="feature-form">
+                <input type="hidden" name="id" value="" />
+                <label>
+                  Title
+                  <input type="text" name="title" maxlength="120" required placeholder="New savings insights" />
+                </label>
+                <label>
+                  Description
+                  <textarea name="body" maxlength="500" required placeholder="What shipped?"></textarea>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" name="is_active" checked />
+                  Active (visible on dashboard)
+                </label>
+                <div class="btn-row">
+                  <button type="submit" class="btn" id="feature-submit">Save feature</button>
+                  <button type="button" class="btn btn-ghost" id="feature-cancel" hidden>Cancel edit</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h2 class="panel-title">Published features</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="feature-rows">
+                    <tr>
+                      <td colspan="3"><p class="empty">Loading…</p></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="stack" data-panel="ads" hidden>
+          <div class="grid-2">
+            <section class="panel">
+              <h2 class="panel-title" id="ad-form-title">Add ad</h2>
+              <form class="form" id="ad-form">
+                <input type="hidden" name="id" value="" />
+                <label>
+                  Title
+                  <input type="text" name="title" maxlength="120" required placeholder="Bank promo" />
+                </label>
+                <label>
+                  Body
+                  <textarea name="body" maxlength="300" placeholder="Short ad copy"></textarea>
+                </label>
+                <label>
+                  Link URL
+                  <input type="url" name="link_url" placeholder="https://example.com" />
+                </label>
+                <label>
+                  Image URL (optional)
+                  <input type="url" name="image_url" placeholder="https://…" />
+                </label>
+                <label>
+                  Placement
+                  <select name="placement">
+                    <option value="dashboard">Dashboard</option>
+                    <option value="global">Global</option>
+                  </select>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" name="is_active" checked />
+                  Active
+                </label>
+                <div class="btn-row">
+                  <button type="submit" class="btn" id="ad-submit">Save ad</button>
+                  <button type="button" class="btn btn-ghost" id="ad-cancel" hidden>Cancel edit</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h2 class="panel-title">Published ads</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Place</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="ad-rows">
+                    <tr>
+                      <td colspan="4"><p class="empty">Loading…</p></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="js/admin.js"></script>
+  </body>
+</html>
